@@ -9,3 +9,4 @@ semantic-kernel
 agno
 azure-ai-inference
 aiohttp
+ollama

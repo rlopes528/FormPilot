@@ -5,7 +5,7 @@ import random
 from pathlib import Path
 from textwrap import dedent
 from agno.agent import Agent
-from agno.models.azure import AzureOpenAI
+from local_model import get_local_model
 from agno.tools.mcp import MCPTools
 from mcp import StdioServerParameters
 
@@ -223,7 +223,7 @@ class WebFormAutomationAgent:
         
         self.agent = Agent(
             name="Web Form Automation Agent",
-            model=AzureOpenAI(id="gpt-5"),
+            model=get_local_model(),
             tools=[self.mcp_tools],
             instructions=full_instructions,
             markdown=True,
