@@ -6,7 +6,7 @@ from pathlib import Path
 from textwrap import dedent
 from automation_agent import WebFormAutomationAgent
 from agno.agent import Agent
-from agno.models.azure import AzureOpenAI
+from local_model import get_local_model
 from agno.tools.file import FileTools
 from dotenv import load_dotenv
 
@@ -69,7 +69,7 @@ class MarkdownParserAgent:
     def __init__(self):
         self.agent = Agent(
             name="Activity Data Parser",
-            model=AzureOpenAI(id="gpt-5"),
+            model=get_local_model(),
             tools=[FileTools()],
             instructions=dedent(
                 """
@@ -127,7 +127,7 @@ class FormAutomationOrchestrator:
 
         self.orchestrator = Agent(
             name="Form Automation Orchestrator",
-            model=AzureOpenAI(id="gpt-5"),
+            model=get_local_model(),
             instructions=dedent(
                 """
                 You are the main orchestrator for web form activity automation.
@@ -151,7 +151,7 @@ class FormAutomationOrchestrator:
         if self._desc_agent is None:
             self._desc_agent = Agent(
                 name="Internal Notes Writer",
-                model=AzureOpenAI(id="gpt-4o"),
+                model=get_local_model(),
                 instructions=dedent(
                     """
                     You generate concise rewrites or internal notes/summary from a Title and Description.
